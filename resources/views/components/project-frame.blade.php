@@ -7,9 +7,9 @@
 {{-- One project as an alternating row: the site in a browser window on one side, the story on the other. --}}
 <article data-category="{{ $project->category }}" {{ $attributes }}>
     <div class="grid items-center gap-10 md:grid-cols-12 md:gap-14">
-        <a href="{{ route('projects.show', $project) }}" data-tilt @class(['group/frame relative block md:col-span-7', 'md:order-2' => $reverse]) aria-label="Voir le projet {{ $project->title }}">
+        <a href="{{ $project->url ?? route('projects.show', $project) }}" @if ($project->url) target="_blank" rel="noopener" @endif data-tilt @class(['group/frame relative block md:col-span-7', 'md:order-2' => $reverse]) aria-label="{{ $project->url ? "Visiter le site {$project->title} (nouvel onglet)" : "Voir le projet {$project->title}" }}">
             <div aria-hidden="true" class="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgb(45_111_210/0.22),rgb(63_191_106/0.12)_45%,transparent_70%)] blur-2xl transition-transform duration-500 group-hover/frame:scale-110"></div>
-            <x-browser-frame data-tilt-target class="relative transition-transform duration-300 ease-out" :image="$project->cover_image ? asset('storage/'.$project->cover_image) : null" :alt="$project->title" :address="$address ?? $project->title" />
+            <x-browser-frame data-tilt-target class="relative transition-transform duration-300 ease-out" :image="$project->displayImage() ? asset('storage/'.$project->displayImage()) : null" :alt="$project->title" :address="$address ?? $project->title" />
         </a>
 
         <div class="md:col-span-5">
