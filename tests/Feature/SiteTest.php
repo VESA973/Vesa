@@ -73,9 +73,9 @@ class SiteTest extends TestCase
         $this->get('/boutique')->assertStatus(301)->assertRedirect('/');
     }
 
-    public function test_contact_page_shows_a_clickable_phone_number(): void
+    public function test_contact_page_shows_a_clickable_phone_number_and_the_address(): void
     {
-        $this->get('/contact')->assertOk()->assertSee('href="tel:+594594281952"', false)->assertSee('0594 28 19 52');
+        $this->get('/contact')->assertOk()->assertSee('href="tel:+594594281952"', false)->assertSee('0594 28 19 52')->assertSee('87 avenue Léopold Héder, 97300 Cayenne');
     }
 
     public function test_contact_page_preselects_service_from_query(): void
