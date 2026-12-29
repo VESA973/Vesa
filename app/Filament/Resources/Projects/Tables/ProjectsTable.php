@@ -22,6 +22,7 @@ class ProjectsTable
             ->columns([
                 ImageColumn::make('cover_image')
                     ->label('')
+                    ->state(fn (Project $record): ?string => $record->displayImage())
                     ->disk('public'),
                 TextColumn::make('title')
                     ->label('Titre')

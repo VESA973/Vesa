@@ -76,6 +76,7 @@ class ProjectForm
                             ->placeholder('Laravel, Filament…'),
                         TextInput::make('url')
                             ->label('Lien du site')
+                            ->helperText('Une capture du site est prise automatiquement à l’enregistrement (quelques secondes).')
                             ->url(),
                         TextInput::make('sort_order')
                             ->label('Ordre')
@@ -86,7 +87,7 @@ class ProjectForm
                     ->columnSpanFull()
                     ->schema([
                         FileUpload::make('cover_image')
-                            ->label('Image principale')
+                            ->label('Image de remplacement (si le projet n’a pas de capture)')
                             ->image()
                             ->imageEditor()
                             ->disk('public')

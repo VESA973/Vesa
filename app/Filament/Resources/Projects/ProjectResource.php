@@ -9,6 +9,7 @@ use App\Filament\Resources\Projects\Schemas\ProjectForm;
 use App\Filament\Resources\Projects\Tables\ProjectsTable;
 use App\Models\Project;
 use BackedEnum;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -43,5 +44,25 @@ class ProjectResource extends Resource
             'create' => CreateProject::route('/create'),
             'edit' => EditProject::route('/{record}/edit'),
         ];
+    }
+
+    public static function captureMissingScreenshot(Project $project): void
+    {
+        if ($project->url && ! $project->screenshot) {
+            self::captureScreenshot($project);
+        }
+    }
+
+    public static function captureScreenshot(Project $project): void
+    {
+        if ($project->captureScreenshot()) {
+            Notification::make()->success()->title('Capture du site enregistrée')->send();
+
+            return;
+        }
+
+        Notification::make()->warning()->title('La capture du site a échoué')
+            ->body('Le projet est bien enregistré. Vérifiez le lien, puis réessayez avec « Refaire la capture ».')
+            ->send();
     }
 }

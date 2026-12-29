@@ -29,10 +29,16 @@
         </dl>
     </section>
 
-    @if ($project->cover_image)
+    @if ($project->displayImage())
         <div class="relative mx-auto max-w-5xl px-6 pb-32">
             <div aria-hidden="true" class="absolute inset-x-0 -inset-y-8 rounded-full bg-[radial-gradient(circle,rgb(45_111_210/0.22),rgb(63_191_106/0.12)_45%,transparent_70%)] blur-2xl"></div>
-            <x-browser-frame data-zoom class="relative" :image="asset('storage/'.$project->cover_image)" :alt="$project->title" :address="$project->url ? parse_url($project->url, PHP_URL_HOST) : $project->title" />
+            @if ($project->url)
+                <a href="{{ $project->url }}" target="_blank" rel="noopener" class="group/frame relative block" aria-label="Visiter le site {{ $project->title }} (nouvel onglet)">
+            @endif
+            <x-browser-frame data-zoom class="relative" :image="asset('storage/'.$project->displayImage())" :alt="$project->title" :address="$project->url ? parse_url($project->url, PHP_URL_HOST) : $project->title" />
+            @if ($project->url)
+                </a>
+            @endif
         </div>
     @endif
 
