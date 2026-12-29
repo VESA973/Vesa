@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile()
             ->brandName('V-ESA')
             ->brandLogo(fn (): string => asset('images/logo.png'))
             ->brandLogoHeight('3rem')
