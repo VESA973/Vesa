@@ -37,7 +37,7 @@ class SiteTest extends TestCase
 
     public function test_legal_pages_show_company_details_and_cookies(): void
     {
-        $this->get('/mentions-legales')->assertOk()->assertSee('992 120 170 00012')->assertSee('contact@v-esa.fr');
+        $this->get('/mentions-legales')->assertOk()->assertSee('992 120 170 00012')->assertSee('contact@v-esa.fr')->assertSee('0594 28 19 52');
         $this->get('/cookies')->assertOk()->assertSee(config('session.cookie'))->assertSee('XSRF-TOKEN');
     }
 
@@ -71,6 +71,11 @@ class SiteTest extends TestCase
         $this->get('/reparation-instruments')->assertStatus(301)->assertRedirect('/reparation/instruments');
         $this->get('/rendez-vous')->assertStatus(301)->assertRedirect('/contact');
         $this->get('/boutique')->assertStatus(301)->assertRedirect('/');
+    }
+
+    public function test_contact_page_shows_a_clickable_phone_number(): void
+    {
+        $this->get('/contact')->assertOk()->assertSee('href="tel:+594594281952"', false)->assertSee('0594 28 19 52');
     }
 
     public function test_contact_page_preselects_service_from_query(): void

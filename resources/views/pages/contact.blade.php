@@ -12,6 +12,7 @@
         <x-boot-line>Canal de communication ouvert</x-boot-line>
         <x-statement as="h1" accent="solutions" lead="Un projet, une panne ?" word="Écrivez-nous." />
         <p data-type="4" data-type-speed="25" class="mt-6 text-lg text-neutral-500">Nous répondons à chaque demande rapidement.</p>
+        <p data-reveal="0.2" class="mt-4 text-lg text-neutral-600">Par téléphone : <a href="tel:+594594281952" class="font-medium text-ink underline-offset-4 hover:underline">0594 28 19 52</a></p>
 
         @if (session('status'))
             <p class="mt-10 rounded-full bg-white/70 px-6 py-4 backdrop-blur-xl text-center text-neutral-800" role="status">{{ session('status') }}</p>

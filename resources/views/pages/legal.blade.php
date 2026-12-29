@@ -10,7 +10,7 @@
                 <p>Entreprise individuelle — responsable de la publication : <strong>Clifton Timpico</strong></p>
                 <p>87 rue Léopold Héder, 97300 Cayenne, Guyane française</p>
                 <p>SIRET : 992 120 170 00012<br>TVA non applicable, article 293 B du CGI</p>
-                <p>Contact : <a href="mailto:contact@v-esa.fr">contact@v-esa.fr</a></p>
+                <p>Contact : <a href="mailto:contact@v-esa.fr">contact@v-esa.fr</a> — <a href="tel:+594594281952">0594 28 19 52</a></p>
             </x-legal-section>
 
             <x-legal-section title="Activité">
